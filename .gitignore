@@ -1,0 +1,30 @@
+# Secrets and credentials
+.env
+*.env
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# VM disks, images and archives (too large for git)
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.iso
+*.7z
+*.sav
+
+# Raw logs (may contain sensitive data)
+*.log
+
+# OS / editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
