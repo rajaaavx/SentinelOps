@@ -131,9 +131,45 @@ The default `kali` password is kept for the local console only. Over the network
 - **Cause:** the Windows `ssh-keyscan` (OpenSSH 9.5) does not negotiate with Kali's OpenSSH 10.4 the way the full client does.
 - **Fix:** read the host key from `ssh -v` instead, where the client negotiated `curve25519-sha256` fine.
 
+## 4. Static IP for Kali
+
+DHCP gave Kali `192.168.56.101` with a 10-minute lease, so the address could change. Detection rules and Active Response need fixed addresses.
+
+IP plan for the lab network (outside VirtualBox's DHCP pool, which starts at `.100`):
+
+| Host | Address |
+|---|---|
+| Windows host (Wazuh in Docker) | 192.168.56.1 |
+| Ubuntu Server (target) | 192.168.56.10 |
+| Kali (attacker) | 192.168.56.20 |
+
+```bash
+sudo nmcli con mod 'Wired connection 2' ipv4.method manual ipv4.addresses 192.168.56.20/24 ipv4.never-default yes
+sudo nmcli con up 'Wired connection 2'
+```
+
+`ipv4.never-default yes` keeps the default route (internet) on the NAT interface, so the lab interface never becomes a path out.
+
+![Kali static IP](../screenshots/phase1-kali-static-ip.png)
+
+Verification from Windows:
+
+```
+Server host key: ssh-ed25519 SHA256:C3diz5JlgRbjoPKMzQSq9yVVmIzdGLtQ5YSiLnUfSsE   ← same host, new address
+eth1   UP   192.168.56.20/24
+default via 10.0.2.2 dev eth0                                                    ← internet still via NAT
+ping 192.168.56.20 → time<1ms TTL=64, 0% loss
+```
+
+### Troubleshooting: terminal stuck at `dquote>`
+
+- **Symptom:** the typed command left the Kali shell waiting at `dquote>`.
+- **Cause:** Windows PowerShell 5.1 drops embedded double quotes when it passes an argument to a native program (`VBoxManage`), so the shell got an unclosed `"`.
+- **Fix:** cancel with Ctrl+C, then resend using single quotes only.
+
 ## Open items
 
-- [ ] Static IP for Kali on eth1 (the DHCP lease can change the address)
+- [x] Static IP for Kali on eth1
 - [x] SSH on Kali, key-only login
 - [ ] Ubuntu Server 24.04 VM
 - [ ] Topology diagram from the real addresses
