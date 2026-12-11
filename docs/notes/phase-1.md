@@ -167,9 +167,66 @@ ping 192.168.56.20 → time<1ms TTL=64, 0% loss
 - **Cause:** Windows PowerShell 5.1 drops embedded double quotes when it passes an argument to a native program (`VBoxManage`), so the shell got an unclosed `"`.
 - **Fix:** cancel with Ctrl+C, then resend using single quotes only.
 
+## 5. Ubuntu Server VM (monitored target)
+
+Source: `ubuntu-24.04.5-live-server-amd64.iso`, SHA256 `97f3d7ff…fae0fd8`, matches the official `SHA256SUMS`.
+
+| Setting | Value |
+|---|---|
+| Name / hostname | `ubuntu` / `ubuntu-target` |
+| OS type | Ubuntu_64, BIOS |
+| RAM / CPU | 2 GB / 2 (3 GB only during install, see below) |
+| Disk | 25 GB VDI, dynamic |
+| NIC 1 | NAT (internet, updates) |
+| NIC 2 | Host-Only `192.168.56.0/24`, promiscuous **allow-all** (Suricata will sniff this interface) |
+| User | `socadmin`, SSH key only, passwordless sudo |
+
+Installed with `VBoxManage unattended install`. Before boot, the generated autoinstall `user-data` was extended with:
+
+- `ssh: install-server: true, allow-pw: false` + the lab public key in `authorized-keys`
+- `network:` `enp0s3` DHCP (NAT), `enp0s8` static `192.168.56.10/24` (no gateway)
+- `timezone: Asia/Jakarta`
+- a late-command that puts `socadmin ALL=(ALL) NOPASSWD:ALL` in `/etc/sudoers.d/90-socadmin`
+
+### Troubleshooting: installer hung at "Loading essential drivers"
+
+![Ubuntu installer hang](../screenshots/phase1-ubuntu-install-hang.png)
+
+- **Symptom:** the console stayed on `Begin: Loading essential drivers ...` for ~2 hours.
+- **How we knew it was stuck, not slow:** `ubuntu.vdi` stayed at 2 MB, so nothing was ever written to disk.
+- **Cause:** VirtualBox runs on top of Hyper-V here (`HM: Attempting fall back to NEM` in `VBox.log`, because Docker/WSL2 owns AMD-V). With only 2 GB RAM the 24.04 live installer did not get past the initramfs.
+- **Fix:** power off, raise RAM to 3 GB for the install, boot again. After install RAM went back to 2 GB.
+- **Second gotcha:** port 22 on `.10` opened after 30 s, but that was the *live installer* (it already applies the network config). Real "done" signal = key login as `socadmin` succeeds.
+
+### Result
+
+![Ubuntu installed](../screenshots/phase1-ubuntu-installed.png)
+
+```
+$ ssh ubuntu
+socadmin@ubuntu-target
+enp0s3  UP  10.0.2.15/24          ← NAT
+enp0s8  UP  192.168.56.10/24      ← lab
+default via 10.0.2.2 dev enp0s3   ← internet only via NAT
+sudo -n true → OK (NOPASSWD)
+Ubuntu 24.04.5 LTS, / 25G (12% used)
+
+$ ssh -o PubkeyAuthentication=no socadmin@192.168.56.10
+Permission denied (publickey).    ← password login refused
+
+$ ping 192.168.56.20  (from Ubuntu to Kali)
+2 packets transmitted, 2 received, 0% packet loss
+```
+
+Host key `SHA256:DmGY51dNrm5Cz93/HqzbOgX8rqwzV9AhDumHMQggii0` (ED25519). Accepted on first use: the console had already cleared cloud-init's fingerprint print, and the host-only network has no other machines on it.
+
+Hardening, same as Kali: `/etc/ssh/sshd_config.d/10-sentinelops.conf` with `PasswordAuthentication no` and `PermitRootLogin no` (default was `without-password`). Checked with `sshd -t` before the restart.
+
+Cleanup: the temporary password file and the `Unattended-*` files (which held the password) were deleted, and the installer DVD was detached. Snapshot `00-clean-install` taken.
+
 ## Open items
 
 - [x] Static IP for Kali on eth1
 - [x] SSH on Kali, key-only login
-- [ ] Ubuntu Server 24.04 VM
+- [x] Ubuntu Server 24.04 VM
 - [ ] Topology diagram from the real addresses
