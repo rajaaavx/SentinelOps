@@ -82,9 +82,58 @@ ping 192.168.56.101 → Reply from 192.168.56.101: time<1ms TTL=64, 0% loss
 TCP 22 (SSH)        → TcpTestSucceeded : False   (SSH not enabled yet)
 ```
 
+## 3. SSH into Kali with key-only login
+
+The host manages the VMs over SSH. Copy-paste between Windows and the VM does not work yet, so commands were typed into the VM console from the host with `VBoxManage controlvm kali keyboardputstring`.
+
+**Key pair (on the Windows host):** a dedicated lab key, so no personal key is reused.
+
+```
+ssh-keygen -t ed25519 -C "sentinelops-lab" -f %USERPROFILE%\.ssh\sentinelops_ed25519
+fingerprint: SHA256:+aKuMSUdvIprRqsTyWPZZtjrULoGiTtwGp3ed2erp4I sentinelops-lab (ED25519)
+```
+
+Shortcut in `~/.ssh/config`: `Host kali` → `192.168.56.101`, user `kali`, that key only.
+Trade-off: the key has no passphrase, so it can be used unattended. That is acceptable only because the lab is isolated.
+
+**On Kali:**
+
+```bash
+sudo systemctl enable --now ssh                          # start sshd now and at every boot
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub         # Kali's host fingerprint
+# 256 SHA256:C3diz5JlgRbjoPKMzQSq9yVVmIzdGLtQ5YSiLnUfSsE root@kali (ED25519)
+mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo '<public key>' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys
+printf 'PasswordAuthentication no\nPermitRootLogin no\n' | sudo tee /etc/ssh/sshd_config.d/10-sentinelops.conf
+sudo sshd -t && sudo systemctl restart ssh               # validate the config before restarting
+```
+
+![Kali SSH setup](../screenshots/phase1-kali-ssh-setup.png)
+
+**Host key check (man-in-the-middle protection):** the fingerprint the Windows client received matched the one read on the Kali console before the host was trusted.
+
+```
+debug1: Server host key: ssh-ed25519 SHA256:C3diz5JlgRbjoPKMzQSq9yVVmIzdGLtQ5YSiLnUfSsE   ← same as on Kali
+Authenticated to 192.168.56.101 ([192.168.56.101]:22) using "publickey".
+```
+
+**Verification from Windows:**
+
+```
+1) key login            → OK as kali@kali
+2) password-only login  → kali@192.168.56.101: Permission denied (publickey).
+```
+
+The default `kali` password is kept for the local console only. Over the network, only the lab key gets in.
+
+### Troubleshooting: `ssh-keyscan` returned nothing
+
+- **Symptom:** `ssh-keyscan` printed `choose_kex: unsupported KEX method sntrup761x25519-sha512@openssh.com`.
+- **Cause:** the Windows `ssh-keyscan` (OpenSSH 9.5) does not negotiate with Kali's OpenSSH 10.4 the way the full client does.
+- **Fix:** read the host key from `ssh -v` instead, where the client negotiated `curve25519-sha256` fine.
+
 ## Open items
 
 - [ ] Static IP for Kali on eth1 (the DHCP lease can change the address)
-- [ ] SSH on Kali, key-only login (the default password is kept, so password login over SSH will be disabled)
+- [x] SSH on Kali, key-only login
 - [ ] Ubuntu Server 24.04 VM
 - [ ] Topology diagram from the real addresses
