@@ -229,4 +229,4 @@ Cleanup: the temporary password file and the `Unattended-*` files (which held th
 - [x] Static IP for Kali on eth1
 - [x] SSH on Kali, key-only login
 - [x] Ubuntu Server 24.04 VM
-- [ ] Topology diagram from the real addresses
+- [x] Topology diagram from the real addresses — see [topology.md](../architecture/topology.md)
