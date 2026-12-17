@@ -1,0 +1,62 @@
+<!--
+  SentinelOps custom rules for Wazuh 4.14.11.
+  Deployed to the manager as /var/ossec/etc/rules/local_rules.xml.
+  Custom IDs use the 100100-100199 range (100000+ is reserved for local rules).
+-->
+<group name="local,sentinelops,">
+
+  <!--
+    R1: a new PHP file appears under the web root.
+    Parent 554 = FIM "File added to the system" (level 5).
+    nginx on this host serves static files only, so any new .php is unexpected.
+  -->
+  <rule id="100100" level="12">
+    <if_sid>554</if_sid>
+    <field name="file" type="pcre2">^/var/www/.+\.php$</field>
+    <description>New PHP file in web root: possible webshell</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>syscheck,webshell,</group>
+  </rule>
+
+  <!-- R1b: an existing PHP file under the web root is modified. Parent 550 = checksum changed. -->
+  <rule id="100101" level="10">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/var/www/.+\.php$</field>
+    <description>PHP file in web root modified: possible webshell</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>syscheck,webshell,</group>
+  </rule>
+
+  <!--
+    R2: SSH login success from an IP that tried non-existent users in the last 5 minutes.
+    Parent 5715 = sshd authentication success. Correlated with 5710 = non-existent user.
+    The built-in 40112 needs a "multiple failures" alert first; this one reacts to a single failure.
+  -->
+  <rule id="100110" level="10" timeframe="300">
+    <if_sid>5715</if_sid>
+    <if_matched_sid>5710</if_matched_sid>
+    <same_source_ip />
+    <description>sshd: login success after attempts with non-existent users from the same IP</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,</group>
+  </rule>
+
+  <!--
+    R3: Suricata alerts are all level 3 by default (rule 86601).
+    Raise the ones the signature itself marks as high severity (alert.severity 1).
+  -->
+  <rule id="100120" level="10">
+    <if_sid>86601</if_sid>
+    <field name="alert.severity">^1$</field>
+    <description>Suricata high severity: $(alert.signature)</description>
+    <group>ids,suricata,</group>
+  </rule>
+
+</group>
