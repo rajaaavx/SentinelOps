@@ -1,0 +1,27 @@
+<!--
+  Changes made to the Wazuh agent on ubuntu-target (/var/ossec/etc/ossec.conf).
+  Everything else is the package default of wazuh-agent 4.14.11.
+-->
+
+<!-- Phase 3: inside the existing <syscheck> block -->
+<directories realtime="yes" report_changes="yes">/var/www</directories>
+
+<!-- Phase 3: Suricata alerts -->
+<ossec_config>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/suricata/eve.json</location>
+  </localfile>
+</ossec_config>
+
+<!-- Phase 5: nginx logs -->
+<ossec_config>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/nginx/access.log</location>
+  </localfile>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/nginx/error.log</location>
+  </localfile>
+</ossec_config>

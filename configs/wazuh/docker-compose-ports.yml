@@ -1,0 +1,15 @@
+# Port changes to wazuh-docker v4.14.11 single-node/docker-compose.yml.
+# Upstream publishes everything on 0.0.0.0. Passwords come from a local .env (not in this repo).
+services:
+  wazuh.manager:
+    ports:
+      - "192.168.56.1:1514:1514"   # agent events, lab network only
+      - "192.168.56.1:1515:1515"   # agent enrollment, lab network only
+      # - "514:514/udp"            # syslog removed, no syslog sources
+      - "127.0.0.1:55000:55000"    # API, host only
+  wazuh.indexer:
+    ports:
+      - "127.0.0.1:9200:9200"
+  wazuh.dashboard:
+    ports:
+      - "127.0.0.1:443:5601"       # open https://127.0.0.1
