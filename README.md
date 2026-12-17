@@ -1,5 +1,137 @@
-# SentinelOps
+# SentinelOps — Home SOC Lab
 
-Home SOC Lab built with Wazuh SIEM, Suricata IDS, Ubuntu Server and Kali Linux on VirtualBox.
+A small Security Operations Center built on one laptop: **Wazuh SIEM**, **Suricata IDS** and file integrity monitoring watch an Ubuntu web server, while a Kali VM attacks it. Every attack was run, checked in the SIEM, written up with its gaps, and the gaps were closed with custom detection rules.
 
-> Work in progress.
+All numbers, alerts and screenshots in this repository come from this lab. Nothing is invented.
+
+![Custom rules firing in Wazuh](docs/screenshots/phase5-custom-rules-alerts.jpg)
+
+## Highlights
+
+- Wazuh 4.14.11 single-node in Docker, **hardened**: ports bound to loopback or the lab network only, all default passwords replaced, secrets kept out of git.
+- **4 attack scenarios** tested (port scan, SSH login attempts, web vulnerability scan, webshell). Results are recorded honestly, including what was **not** detected.
+- **5 detection gaps** found, then fixed with a log source change and **4 custom Wazuh rules**, each validated with `wazuh-logtest` and with positive and negative live tests.
+- A full **incident report** with timeline, MITRE ATT&CK mapping and a clear split between observation, interpretation and assumption.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph host["Windows 11 host · 192.168.56.1"]
+        wazuh["Wazuh 4.14.11 (Docker)<br/>manager · indexer · dashboard"]
+    end
+    subgraph lab["Host-Only lab network 192.168.56.0/24 (isolated)"]
+        kali["Kali Linux<br/>attacker · .20"]
+        ubuntu["Ubuntu 24.04 · .10<br/>nginx · Wazuh agent<br/>Suricata · FIM"]
+    end
+    kali -. "nmap · ssh · nikto · webshell request" .-> ubuntu
+    ubuntu -- "events 1514/1515" --> wazuh
+```
+
+Details and design choices: [docs/architecture/topology.md](docs/architecture/topology.md).
+
+| Component | Version | Role |
+|---|---|---|
+| VirtualBox | 7.2.22 | runs the two VMs |
+| Docker Desktop (WSL2) | — | runs Wazuh on the host |
+| Wazuh manager / indexer / dashboard | 4.14.11 | SIEM: collects, correlates, alerts |
+| Ubuntu Server | 24.04.5 LTS | monitored target, nginx 1.24, key-only SSH |
+| Wazuh agent | 4.14.11 | ships logs, FIM and Suricata events |
+| Suricata | 7.0.3, ET Open (53,677 rules) | network IDS on the lab interface |
+| Kali Linux | 2026.3 | attacker (nmap, hydra, nikto) |
+
+## What was built, phase by phase
+
+| Phase | Result | Notes |
+|---|---|---|
+| 0. Planning | resource plan for a 16 GB / Ryzen 7 laptop | [phase-0](docs/notes/phase-0.md) |
+| 1. Virtual lab | isolated Host-Only network, static IPs, key-only SSH, checksum-verified images | [phase-1](docs/notes/phase-1.md) |
+| 2. SIEM | Wazuh in Docker, ports locked down, passwords replaced, agent enrolled | [phase-2](docs/notes/phase-2.md) |
+| 3. Visibility | realtime FIM on `/var/www`, Suricata on the lab NIC feeding Wazuh | [phase-3](docs/notes/phase-3.md) |
+| 4. Attack simulation | 4 scenarios, detected and missed events recorded | [test-results](evidence/test-results.md) |
+| 5. Detection engineering | nginx logs collected, 4 custom rules, tested | [phase-5](docs/notes/phase-5.md) |
+| 7. Incident analysis | report with timeline and ATT&CK mapping | [incident-report](docs/incident-report.md) |
+
+## Attack simulation results (Phase 4, before tuning)
+
+| # | Scenario | ATT&CK | Detected? | What Wazuh showed |
+|---|---|---|---|---|
+| P1 | `nmap -sS -sV` top 1000 ports | T1046 | Partly | 4× Suricata "ET SCAN Nmap User-Agent" (level 3). The SYN scan itself was invisible. |
+| P2 | SSH attempts, 4 fake users + 1 real | T1110 | Partly | 4× rule 5710 "non-existent user". Attempts on the real user were silent. Key-only SSH refused the password tool outright. |
+| P3 | `nikto` web scan, 8,227 requests | T1595.002 | Yes, weakly | 30 Suricata alerts, **all level 3**, including command-injection signatures |
+| P4 | PHP webshell dropped and requested | T1505.003 | Drop yes, use no | FIM 554/550. The `?cmd=id` request raised nothing (nginx logs not collected). |
+
+Full commands, raw logs and screenshots: [evidence/test-results.md](evidence/test-results.md).
+
+## Custom detection rules (Phase 5)
+
+[`rules/local_rules.xml`](rules/local_rules.xml)
+
+| ID | Level | Fires when | Gap closed |
+|---|---|---|---|
+| 100100 | 12 | FIM: new `.php` file under `/var/www` | webshell drop rated like any file (level 5) |
+| 100101 | 10 | FIM: `.php` file under `/var/www` modified | webshell edit |
+| 100110 | 10 | SSH login succeeds from an IP that tried a non-existent user in the last 5 min | login after username guessing |
+| 100120 | 10 | Suricata alert with signature severity 1 | every IDS alert stuck at level 3 |
+
+Plus a log source fix: nginx access/error logs added to the agent. On the re-run of the web scan, built-in rules then raised **62× "multiple 400 errors from same IP" (level 10)** and **"Shellshock attack detected" (level 15)**, which were silent before.
+
+| Test | Type | Result |
+|---|---|---|
+| `.txt` file in web root | negative | only 554, no 100100 ✅ |
+| `.php` file created / edited | positive | 100100 / 100101 ✅ |
+| normal SSH login | negative | only 5715 ✅ |
+| fake user, then login from same IP | positive | 100110 ✅ |
+| Suricata severity 3 alerts | negative | stay at level 3 ✅ |
+| Suricata severity 1 alerts | positive | 100120 ×3 ✅ |
+
+False positives and false negatives of each rule are documented in [phase-5 notes](docs/notes/phase-5.md#6-false-positives-and-false-negatives).
+
+## Incident report
+
+[docs/incident-report.md](docs/incident-report.md): the whole attack session from `192.168.56.20`, with a minute-by-minute timeline, evidence sources, ATT&CK mapping limited to what the evidence supports, detection review and recommendations.
+
+## Repository layout
+
+```text
+├── README.md
+├── docs/
+│   ├── architecture/topology.md     lab network and design choices
+│   ├── incident-report.md           Phase 7
+│   ├── notes/phase-*.md             step-by-step build notes with troubleshooting
+│   └── screenshots/                 all from this lab
+├── configs/
+│   ├── wazuh/                       agent additions, compose port bindings
+│   └── suricata/                    suricata.yaml changes
+├── rules/local_rules.xml            custom Wazuh rules
+└── evidence/test-results.md         attack simulation results
+```
+
+## Setup in short
+
+Full commands are in the phase notes. In order:
+
+1. **VMs** (VirtualBox): Ubuntu Server 24.04 (2 vCPU, 2 GB) and Kali (2 vCPU, 2 GB), each with NIC 1 = NAT and NIC 2 = Host-Only `192.168.56.0/24`. Static IPs `.10` and `.20` without a gateway on the lab NIC. Key-only SSH. → [phase-1](docs/notes/phase-1.md)
+2. **Wazuh** on the host: clone `wazuh-docker` at tag `v4.14.11`, generate certs, bind ports as in [`configs/wazuh/docker-compose-ports.yml`](configs/wazuh/docker-compose-ports.yml), put your own passwords in a local `.env` and `internal_users.yml`, then `docker compose up -d`. → [phase-2](docs/notes/phase-2.md)
+3. **Agent** on Ubuntu: install `wazuh-agent=4.14.11-1` with `WAZUH_MANAGER=192.168.56.1`, then apply [`configs/wazuh/agent-ossec-additions.xml`](configs/wazuh/agent-ossec-additions.xml). → [phase-2](docs/notes/phase-2.md), [phase-3](docs/notes/phase-3.md)
+4. **Suricata** on Ubuntu: `apt install suricata`, apply [`configs/suricata/suricata-changes.md`](configs/suricata/suricata-changes.md), run `suricata-update`. → [phase-3](docs/notes/phase-3.md)
+5. **Custom rules**: copy `rules/local_rules.xml` to `/var/ossec/etc/rules/` in the manager container, check with `wazuh-analysisd -t`, then restart the manager. → [phase-5](docs/notes/phase-5.md)
+
+Needs about 80 GB of disk and 16 GB RAM. Not every component can run at full size at the same time on 16 GB.
+
+## Limitations
+
+- **Active Response (automatic blocking) was not implemented.** Containment is described in the incident report but was not tested.
+- A plain SYN port scan is still not detected.
+- Rule 100110 misses attackers who already know a valid username. Rule 100100 misses webshells with other extensions (`.phtml`, `.php5`).
+- One attacker, one target, short test windows. Real networks are noisier, so thresholds and levels would need tuning.
+- Single-node Wazuh on a laptop: no high availability, and data is lost when the lab is deleted.
+
+## What I learned
+
+- **A SIEM only sees what it is fed.** The biggest gap was not a missing rule but a log file nobody added (nginx).
+- **Detected is not the same as noticed.** A command-injection attempt at level 3 sits in the same pile as protocol noise.
+- **Prevention and detection work together.** Key-only SSH stopped the password attack before a single guess, but it also made the attempt quieter in the logs.
+- **Test both ways.** A rule is only useful if it fires on the attack and stays quiet on normal activity.
+- **Write down what you cannot prove.** The incident report separates facts from interpretation and assumption.
+- Practical skills: Docker Compose, VirtualBox networking, Linux service config, Wazuh rule syntax and correlation, Suricata, OpenSearch queries, and incident writing.
