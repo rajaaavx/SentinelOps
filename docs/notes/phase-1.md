@@ -1,7 +1,7 @@
 # Phase 1 — Virtual lab and network
 
 **Goal:** VMs running and able to talk to each other on an isolated lab network.
-**Status:** in progress (Kali done, Ubuntu next)
+**Status:** done
 
 ## 1. VirtualBox install
 
