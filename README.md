@@ -98,14 +98,21 @@ False positives and false negatives of each rule are documented in [phase-5 note
 ├── docs/
 │   ├── architecture/topology.md     lab network and design choices
 │   ├── incident-report.md           Phase 7
+│   ├── troubleshooting.md           problems, causes, fixes
 │   ├── notes/phase-*.md             step-by-step build notes with troubleshooting
+│   ├── notes/teardown.md            lab removal and disk cleanup
 │   └── screenshots/                 all from this lab
 ├── configs/
 │   ├── wazuh/                       agent additions, compose port bindings
 │   └── suricata/                    suricata.yaml changes
-├── rules/local_rules.xml            custom Wazuh rules
-└── evidence/test-results.md         attack simulation results
+├── rules/
+│   ├── local_rules.xml              custom Wazuh rules
+│   └── tests/                       wazuh-logtest samples
+├── evidence/test-results.md         attack simulation results
+└── LICENSE                          MIT
 ```
+
+Also useful: [troubleshooting index](docs/troubleshooting.md) for every problem hit during the build, and [teardown notes](docs/notes/teardown.md) for removing the lab and reclaiming disk space.
 
 ## Setup in short
 
