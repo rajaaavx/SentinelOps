@@ -4,11 +4,11 @@ Problems hit while building the lab, with the cause and the fix. Details are in 
 
 | Symptom | Cause | Fix | Where |
 |---|---|---|---|
-| VirtualBox: "same UUID as an existing virtual machine" | imported disk kept the UUID of a registered one | give the disk a new UUID | [phase-1](notes/phase-1.md#troubleshooting-same-uuid-as-an-existing-virtual-machine) |
-| `ssh-keyscan` returned nothing | Windows OpenSSH 9.5 cannot negotiate Kali's newest key exchange | use the full `ssh` client to trust the host key | [phase-1](notes/phase-1.md#troubleshooting-ssh-keyscan-returned-nothing) |
-| terminal stuck at `dquote>` | unclosed quote in a pasted command | Ctrl+C, then retype with matching quotes | [phase-1](notes/phase-1.md#troubleshooting-terminal-stuck-at-dquote) |
-| Ubuntu installer hung at "Loading essential drivers" | VM disk never written | change VM settings and reinstall | [phase-1](notes/phase-1.md#troubleshooting-installer-hung-at-loading-essential-drivers) |
-| Docker Desktop would not start | engine pipe missing | start Docker Desktop, wait for the engine | [phase-2](notes/phase-2.md#troubleshooting-docker-desktop-would-not-start) |
+| VirtualBox: "same UUID as an existing virtual machine" | VM opened again through *Add* although already registered | none needed, start it from the VM list | [phase-1](notes/phase-1.md#troubleshooting-same-uuid-as-an-existing-virtual-machine) |
+| `ssh-keyscan` returned nothing | Windows `ssh-keyscan` (OpenSSH 9.5) cannot negotiate with Kali OpenSSH 10.4 | read the host key from `ssh -v` instead | [phase-1](notes/phase-1.md#troubleshooting-ssh-keyscan-returned-nothing) |
+| terminal stuck at `dquote>` | PowerShell 5.1 drops embedded double quotes passed to native programs | Ctrl+C, resend with single quotes only | [phase-1](notes/phase-1.md#troubleshooting-terminal-stuck-at-dquote) |
+| Ubuntu installer hung at "Loading essential drivers" | 2 GB RAM too little for the live installer under Hyper-V (NEM) | raise RAM to 3 GB for the install | [phase-1](notes/phase-1.md#troubleshooting-installer-hung-at-loading-essential-drivers) |
+| Docker Desktop would not start (`MountDisk ... ERROR_NOT_SUPPORTED`) | Windows virtual-disk stack broken | reboot | [phase-2](notes/phase-2.md#troubleshooting-docker-desktop-would-not-start) |
 | config change had no effect | file edited in the editor but never saved | check `diff` against the backup before restarting | [phase-3](notes/phase-3.md#troubleshooting-config-edit-not-saved) |
 | Suricata failed right after install | default config listens on `eth0`, which does not exist | set the af-packet interface to `enp0s8` | [phase-3](notes/phase-3.md#troubleshooting-service-failed-right-after-install) |
 | Wazuh agent would not start after an edit | shell quoting broke the XML in `ossec.conf` | restore the backup, redo the edit without nested quotes | phase 3 |
