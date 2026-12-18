@@ -203,4 +203,4 @@ Note: in the dashboard, typing a query is not enough. Press Enter or Refresh, or
 - Suricata runs in IDS mode (alert only), not IPS. It does not block traffic.
 - Rules are updated manually with `suricata-update`. In production this would run on a daily schedule.
 - Suricata sees only the Host-Only lab interface. Traffic through NAT (`enp0s3`) is not inspected.
-- `/var/www/html/id-test.txt` is still in the web root as a test artifact. It is to be removed during cleanup.
+- `/var/www/html/id-test.txt` was left in the web root as a test artifact. It was removed after Phase 4 (FIM 553).
