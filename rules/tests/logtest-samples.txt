@@ -1,0 +1,5 @@
+Dec 17 15:10:00 ubuntu-target sshd[1111]: Accepted publickey for socadmin from 192.168.56.98 port 40001 ssh2: ED25519 SHA256:abc
+Dec 17 15:10:01 ubuntu-target sshd[1112]: Invalid user admin from 192.168.56.99 port 40002
+Dec 17 15:10:05 ubuntu-target sshd[1113]: Accepted publickey for socadmin from 192.168.56.99 port 40003 ssh2: ED25519 SHA256:abc
+{"timestamp":"2026-12-17T15:10:10.000000+0000","event_type":"alert","src_ip":"192.168.56.20","dest_ip":"192.168.56.10","proto":"TCP","alert":{"action":"allowed","signature_id":1,"signature":"TEST high sev","category":"x","severity":1}}
+{"timestamp":"2026-12-17T15:10:11.000000+0000","event_type":"alert","src_ip":"192.168.56.20","dest_ip":"192.168.56.10","proto":"TCP","alert":{"action":"allowed","signature_id":2,"signature":"TEST low sev","category":"x","severity":3}}
