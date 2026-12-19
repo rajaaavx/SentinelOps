@@ -24,4 +24,4 @@ Rollback: copy `local_rules.xml.bak` back and restart.
 
 ## Test
 
-Dry run with [`tests/logtest-samples.txt`](tests/README.md), then live tests as in [phase-5 notes](../docs/notes/phase-5.md#5-live-tests-2026-12-17-1506-1508-utc).
+Dry run with [`tests/logtest-samples.txt`](tests/README.md), then live tests as in [phase-5 notes](../docs/notes/phase-5.md) (section 5).
