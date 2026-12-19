@@ -183,7 +183,7 @@ The test files `/var/www/html/shell.php` and `/var/www/html/id-test.txt` were re
 
 ## Re-test after Phase 5
 
-After nginx logs were added and the custom rules deployed, a shorter web scan was run again (2026-12-17, 15:06:40 – 15:07:21 UTC, `nikto -maxtime 30s`).
+After nginx logs were added and the custom rules deployed, a shorter web scan was run again (2026-12-17, scan 15:06:36 – 15:07:21 UTC with `nikto -maxtime 30s`, alerts counted 15:06:40 – 15:08:00).
 
 | Rule | Count | Level | Before Phase 5 |
 |---|---|---|---|
