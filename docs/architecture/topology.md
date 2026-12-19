@@ -2,6 +2,8 @@
 
 Actual lab topology. Dashed line = attack traffic.
 
+> **Status:** the lab was removed on 2026-12-18 after the project ended. See [teardown notes](../notes/teardown.md). Everything below describes the lab as it ran.
+
 ```mermaid
 flowchart TB
     internet((Internet))
