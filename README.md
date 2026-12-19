@@ -112,7 +112,7 @@ False positives and false negatives of each rule are documented in [phase-5 note
 └── LICENSE                          MIT
 ```
 
-Also useful: [troubleshooting index](docs/troubleshooting.md) for every problem hit during the build, and [teardown notes](docs/notes/teardown.md) for removing the lab and reclaiming disk space.
+Also useful: [ATT&CK coverage](docs/attack-coverage.md) before and after tuning, a [glossary](docs/glossary.md) of the terms used, the [troubleshooting index](docs/troubleshooting.md) for every problem hit during the build, and [teardown notes](docs/notes/teardown.md) for removing the lab and reclaiming disk space.
 
 ## Setup in short
 
