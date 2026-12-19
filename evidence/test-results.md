@@ -180,3 +180,19 @@ Safety: PHP is not installed on the target, so nginx returned the file as a down
 ## Cleanup
 
 The test files `/var/www/html/shell.php` and `/var/www/html/id-test.txt` were removed after testing. This produced the expected FIM 553 "File deleted" alerts.
+
+## Re-test after Phase 5
+
+After nginx logs were added and the custom rules deployed, a shorter web scan was run again (2026-12-17, 15:06:40 – 15:07:21 UTC, `nikto -maxtime 30s`).
+
+| Rule | Count | Level | Before Phase 5 |
+|---|---|---|---|
+| 31101 Web server 400 error code | 759 | 5 | 0 (nginx not collected) |
+| 31151 Multiple 400 errors from same source IP | 62 | 10 | 0 |
+| 31166 Shellshock attack attempt | 58 | 6 | 0 |
+| 31168 Shellshock attack detected | 2 | 15 | 0 |
+| 31104 / 31516 suspicious URL access | 4 / 2 | 6 | 0 |
+| **100120** Suricata high severity (custom) | 3 | 10 | all such alerts were level 3 |
+| 86601 Suricata low severity | 6 | 3 | unchanged, as intended |
+
+The same scan went from "30 alerts at level 3" to alerts at level 10 and 15. P1 (nmap) and P4 (webshell request) were not re-run, so their after-state is not claimed here. FIM and SSH rule tests are in [phase-5 notes](../docs/notes/phase-5.md).
