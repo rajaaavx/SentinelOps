@@ -6,6 +6,10 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 ![Custom rules firing in Wazuh](docs/screenshots/phase5-custom-rules-alerts.jpg)
 
+## Contents
+
+[Highlights](#highlights) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
+
 ## Highlights
 
 - Wazuh 4.14.11 single-node in Docker, **hardened**: ports bound to loopback or the lab network only, all default passwords replaced, secrets kept out of git.
@@ -28,7 +32,7 @@ flowchart LR
     ubuntu -- "events 1514/1515" --> wazuh
 ```
 
-Details and design choices: [docs/architecture/topology.md](docs/architecture/topology.md).
+Details and design choices: [topology](docs/architecture/topology.md). How an event becomes an alert: [data flow](docs/architecture/data-flow.md).
 
 | Component | Version | Role |
 |---|---|---|
@@ -130,11 +134,13 @@ Needs about 80 GB of disk and 16 GB RAM. Not every component can run at full siz
 
 ## Limitations
 
-- **Active Response (automatic blocking) was not implemented.** Containment is described in the incident report but was not tested.
+- **Active Response (automatic blocking) was not implemented.** The planned design is in [phase-6 notes](docs/notes/phase-6.md), untested.
 - A plain SYN port scan is still not detected.
 - Rule 100110 misses attackers who already know a valid username. Rule 100100 misses webshells with other extensions (`.phtml`, `.php5`).
 - One attacker, one target, short test windows. Real networks are noisier, so thresholds and levels would need tuning.
 - Single-node Wazuh on a laptop: no high availability, and data is lost when the lab is deleted.
+
+Next steps are tracked in the [roadmap](docs/roadmap.md).
 
 ## What I learned
 
