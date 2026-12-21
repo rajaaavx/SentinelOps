@@ -48,9 +48,11 @@ Details and design choices: [docs/architecture/topology.md](docs/architecture/to
 | 1. Virtual lab | isolated Host-Only network, static IPs, key-only SSH, checksum-verified images | [phase-1](docs/notes/phase-1.md) |
 | 2. SIEM | Wazuh in Docker, ports locked down, passwords replaced, agent enrolled | [phase-2](docs/notes/phase-2.md) |
 | 3. Visibility | realtime FIM on `/var/www`, Suricata on the lab NIC feeding Wazuh | [phase-3](docs/notes/phase-3.md) |
-| 4. Attack simulation | 4 scenarios, detected and missed events recorded | [test-results](evidence/test-results.md) |
+| 4. Attack simulation | 4 scenarios, detected and missed events recorded | [phase-4](docs/notes/phase-4.md), [test-results](evidence/test-results.md) |
 | 5. Detection engineering | nginx logs collected, 4 custom rules, tested | [phase-5](docs/notes/phase-5.md) |
-| 7. Incident analysis | report with timeline and ATT&CK mapping | [incident-report](docs/incident-report.md) |
+| 6. Active Response | **not implemented**, design only | [phase-6](docs/notes/phase-6.md) |
+| 7. Incident analysis | report with timeline and ATT&CK mapping | [phase-7](docs/notes/phase-7.md), [incident-report](docs/incident-report.md) |
+| 8. Documentation | this README, configs, checklist | [phase-8](docs/notes/phase-8.md) |
 
 ## Attack simulation results (Phase 4, before tuning)
 
