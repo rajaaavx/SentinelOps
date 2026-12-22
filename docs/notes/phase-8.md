@@ -17,3 +17,15 @@
 ## Commit style
 
 One small change per commit, conventional prefixes (`docs:`, `feat:`, `test:`, `chore:`), pushed right away.
+
+## Automated checks
+
+Added after the project ended, so the checklist above does not depend on memory:
+
+| Check | Script | Self-tested with |
+|---|---|---|
+| broken relative links and headings | `scripts/check_links.py` | a file with one missing file and one missing heading → both reported |
+| rule file validity | `scripts/check_rules.py` | duplicate ID, level 20, ID outside local range, missing description/parent, broken XML → all reported |
+| secrets in tracked files | `scripts/check_secrets.py` | `.env`, a private key header, `db_password = "..."` → reported; `${ADMIN_PASSWORD}` placeholder → not reported |
+
+GitHub Actions runs all three on every push (`.github/workflows/checks.yml`). First run: passed in 16 s.
