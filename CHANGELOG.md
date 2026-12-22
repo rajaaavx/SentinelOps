@@ -14,3 +14,4 @@ Project history by date, taken from the commit log.
 | 2026-12-18 | Lab torn down, disk reclaimed. MIT license, rule test samples, troubleshooting index |
 | 2026-12-19 | Phase 4 method notes, rules and configs READMEs, re-test results, ATT&CK coverage, glossary |
 | 2026-12-21 | Changelog, roadmap, phase 6–8 notes, data-flow diagram, README navigation |
+| 2026-12-22 | Automated checks: link checker, rule validator, secret scanner, GitHub Actions workflow |
