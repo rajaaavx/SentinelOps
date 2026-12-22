@@ -1,5 +1,7 @@
 # SentinelOps — Home SOC Lab
 
+[![checks](https://github.com/rajaaavx/SentinelOps/actions/workflows/checks.yml/badge.svg)](https://github.com/rajaaavx/SentinelOps/actions/workflows/checks.yml)
+
 A small Security Operations Center built on one laptop: **Wazuh SIEM**, **Suricata IDS** and file integrity monitoring watch an Ubuntu web server, while a Kali VM attacks it. Every attack was run, checked in the SIEM, written up with its gaps, and the gaps were closed with custom detection rules.
 
 All numbers, alerts and screenshots in this repository come from this lab. Nothing is invented.
@@ -117,6 +119,8 @@ False positives and false negatives of each rule are documented in [phase-5 note
 ├── evidence/test-results.md         attack simulation results
 └── LICENSE                          MIT
 ```
+
+Every push runs automated [repo checks](scripts/README.md): broken links, rule file validity and secret patterns.
 
 Also useful: [ATT&CK coverage](docs/attack-coverage.md) before and after tuning, a [glossary](docs/glossary.md) of the terms used, the [troubleshooting index](docs/troubleshooting.md) for every problem hit during the build, and [teardown notes](docs/notes/teardown.md) for removing the lab and reclaiming disk space.
 
