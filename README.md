@@ -123,21 +123,22 @@ False positives and false negatives of each rule are documented in [phase-5 note
 ## Repository layout
 
 ```text
-├── README.md
 ├── docs/
-│   ├── architecture/topology.md     lab network and design choices
+│   ├── architecture/                topology and data flow
 │   ├── incident-report.md           Phase 7
+│   ├── attack-coverage.md           ATT&CK before and after tuning
+│   ├── roadmap.md                   next steps
 │   ├── troubleshooting.md           problems, causes, fixes
-│   ├── notes/phase-*.md             step-by-step build notes with troubleshooting
-│   ├── notes/teardown.md            lab removal and disk cleanup
+│   ├── glossary.md                  terms used
+│   ├── portfolio-summary.md         short project description
+│   ├── notes/                       build notes per phase, teardown
 │   └── screenshots/                 all from this lab
-├── configs/
-│   ├── wazuh/                       agent additions, compose port bindings
-│   └── suricata/                    suricata.yaml changes
-├── rules/
-│   ├── local_rules.xml              custom Wazuh rules
-│   └── tests/                       wazuh-logtest samples
+├── configs/                         Wazuh and Suricata changes
+├── rules/                           custom Wazuh rules and logtest samples
 ├── evidence/test-results.md         attack simulation results
+├── scripts/                         repo checks, run by GitHub Actions
+├── CHANGELOG.md
+├── SECURITY.md
 └── LICENSE                          MIT
 ```
 
