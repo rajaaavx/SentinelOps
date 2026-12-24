@@ -6,6 +6,8 @@ A small Security Operations Center built on one laptop: **Wazuh SIEM**, **Surica
 
 All numbers, alerts and screenshots in this repository come from this lab. Nothing is invented.
 
+> **Status:** finished, except Active Response. The VMs were removed on 2026-12-18 ([teardown notes](docs/notes/teardown.md)); configs, rules and evidence stay here.
+
 ![Custom rules firing in Wazuh](docs/screenshots/phase5-custom-rules-alerts.jpg)
 
 ## Contents
