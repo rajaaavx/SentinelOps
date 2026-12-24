@@ -2,7 +2,7 @@
 
 [![checks](https://github.com/rajaaavx/SentinelOps/actions/workflows/checks.yml/badge.svg)](https://github.com/rajaaavx/SentinelOps/actions/workflows/checks.yml)
 
-A small Security Operations Center built on one laptop: **Wazuh SIEM**, **Suricata IDS** and file integrity monitoring watch an Ubuntu web server, while a Kali VM attacks it. Every attack was run, checked in the SIEM, written up with its gaps, and the gaps were closed with custom detection rules.
+A small Security Operations Center built on one laptop: **Wazuh SIEM**, **Suricata IDS** and file integrity monitoring watch an Ubuntu web server, while a Kali VM attacks it. Every attack was run, checked in the SIEM, and written up with its gaps. Three of the five gaps were then closed with a log source fix and custom detection rules.
 
 All numbers, alerts and screenshots in this repository come from this lab. Nothing is invented.
 
@@ -16,7 +16,7 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 - Wazuh 4.14.11 single-node in Docker, **hardened**: ports bound to loopback or the lab network only, all default passwords replaced, secrets kept out of git.
 - **4 attack scenarios** tested (port scan, SSH login attempts, web vulnerability scan, webshell). Results are recorded honestly, including what was **not** detected.
-- **5 detection gaps** found, then fixed with a log source change and **4 custom Wazuh rules**, each validated with `wazuh-logtest` and with positive and negative live tests.
+- **5 detection gaps** found, **3 closed** with a log source change and **4 custom Wazuh rules**. Still open: plain SYN scans and failed logins on a valid user. Rules were each validated with `wazuh-logtest` and with positive and negative live tests.
 - A full **incident report** with timeline, MITRE ATT&CK mapping and a clear split between observation, interpretation and assumption.
 
 ## Architecture

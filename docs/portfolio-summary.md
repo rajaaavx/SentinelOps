@@ -4,7 +4,7 @@ Short descriptions of the project for a CV or profile. All numbers come from thi
 
 **One line**
 
-Built a home SOC lab with Wazuh SIEM, Suricata IDS and file integrity monitoring, simulated 4 attack techniques from Kali, and closed 5 detection gaps with log source fixes and 4 custom rules.
+Built a home SOC lab with Wazuh SIEM, Suricata IDS and file integrity monitoring, simulated 4 attack techniques from Kali, found 5 detection gaps, and closed 3 of them with a log source fix and 4 custom rules.
 
 **Bullet points**
 
