@@ -158,6 +158,8 @@ Full commands are in the phase notes. In order:
 4. **Suricata** on Ubuntu: `apt install suricata`, apply [`configs/suricata/suricata-changes.md`](configs/suricata/suricata-changes.md), run `suricata-update`. → [phase-3](docs/notes/phase-3.md)
 5. **Custom rules**: copy `rules/local_rules.xml` to `/var/ossec/etc/rules/` in the manager container, check with `wazuh-analysisd -t`, then restart the manager. → [phase-5](docs/notes/phase-5.md)
 
+**Check that it works:** the agent shows as `Active` in the dashboard, and creating a `.php` file in `/var/www/html` on the target raises alert 100100 within seconds. Delete the file afterwards.
+
 ## Limitations
 
 - **Active Response (automatic blocking) was not implemented.** The planned design is in [phase-6 notes](docs/notes/phase-6.md), untested.
