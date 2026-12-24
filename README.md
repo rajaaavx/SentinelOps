@@ -16,7 +16,7 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 - Wazuh 4.14.11 single-node in Docker, **hardened**: ports bound to loopback or the lab network only, all default passwords replaced, secrets kept out of git.
 - **4 attack scenarios** tested (port scan, SSH login attempts, web vulnerability scan, webshell). Results are recorded honestly, including what was **not** detected.
-- **5 detection gaps** found, **3 closed** with a log source change and **4 custom Wazuh rules**. Still open: plain SYN scans and failed logins on a valid user. Rules were each validated with `wazuh-logtest` and with positive and negative live tests.
+- **5 detection gaps** found, **3 closed** with a log source change and **4 custom Wazuh rules**. Still open: plain SYN scans and failed logins on a valid user. Every rule passed live tests, with negative cases; the SSH and Suricata rules were also dry-run in `wazuh-logtest`.
 - A full **incident report** with timeline, MITRE ATT&CK mapping and a clear split between observation, interpretation and assumption.
 
 ## Architecture
