@@ -93,7 +93,17 @@ Dashboard screenshots: [P1](docs/screenshots/phase4-p1-nmap-alerts.jpg) · [P2](
 | 100110 | 10 | SSH login succeeds from an IP that tried a non-existent user in the last 5 min | login after username guessing |
 | 100120 | 10 | Suricata alert with signature severity 1 | every IDS alert stuck at level 3 |
 
-Plus a log source fix: nginx access/error logs added to the agent. On the re-run of the web scan, built-in rules then raised **62× "multiple 400 errors from same IP" (level 10)** and **"Shellshock attack detected" (level 15)**, which were silent before.
+Plus a log source fix: nginx access/error logs added to the agent. The web scan was then repeated:
+
+| Web scan with `nikto` | Before | After |
+|---|---|---|
+| Scan time limit | 60 s | 30 s |
+| Highest alert level | 3 | 15 |
+| "Multiple 400 errors from same IP" (31151, level 10) | 0 | 62 |
+| "Shellshock attack detected" (31168, level 15) | 0 | 2 |
+| Suricata high severity (100120, level 10) | 0 | 3 |
+
+Rules 31151 and 31168 are built into Wazuh. They only needed the nginx logs.
 
 | Test | Type | Result |
 |---|---|---|
