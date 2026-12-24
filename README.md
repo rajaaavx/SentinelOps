@@ -73,6 +73,8 @@ Details and design choices: [topology](docs/architecture/topology.md). How an ev
 
 ## Attack simulation results (Phase 4, before tuning)
 
+All attacks ran only between my own VMs on an isolated network, at small scale. Do not run these tools against systems you do not own or have permission to test.
+
 | # | Scenario | ATT&CK | Detected? | What Wazuh showed |
 |---|---|---|---|---|
 | P1 | `nmap -sS -sV` top 1000 ports | T1046 | Partly | 4× Suricata "ET SCAN Nmap User-Agent" (level 3). The SYN scan itself was invisible. |
