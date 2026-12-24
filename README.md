@@ -80,7 +80,7 @@ Details and design choices: [topology](docs/architecture/topology.md). How an ev
 | P3 | `nikto` web scan, 8,227 requests | T1595.002 | Yes, weakly | 30 Suricata alerts, **all level 3**, including command-injection signatures |
 | P4 | PHP webshell planted from an admin session (simulated upload), then requested from Kali | T1505.003 | Drop yes, use no | FIM 554/550. The `?cmd=id` request raised nothing (nginx logs not collected). |
 
-Full commands, raw logs and screenshots: [evidence/test-results.md](evidence/test-results.md).
+Dashboard screenshots: [P1](docs/screenshots/phase4-p1-nmap-alerts.jpg) · [P2](docs/screenshots/phase4-p2-ssh-alerts.jpg) · [P3](docs/screenshots/phase4-p3-nikto-alerts.jpg) · [P4](docs/screenshots/phase4-p4-fim-alerts.jpg). Full commands and raw logs: [evidence/test-results.md](evidence/test-results.md).
 
 ## Custom detection rules (Phase 5)
 
