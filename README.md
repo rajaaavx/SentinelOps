@@ -148,6 +148,8 @@ Also useful: [ATT&CK coverage](docs/attack-coverage.md) before and after tuning,
 
 ## Setup in short
 
+**Before you start:** 16 GB RAM, about 80 GB free disk, CPU virtualization enabled, VirtualBox and Docker Desktop installed. RAM is tight with everything running at once.
+
 Full commands are in the phase notes. In order:
 
 1. **VMs** (VirtualBox): Ubuntu Server 24.04 (2 vCPU, 2 GB) and Kali (2 vCPU, 2 GB), each with NIC 1 = NAT and NIC 2 = Host-Only `192.168.56.0/24`. Static IPs `.10` and `.20` without a gateway on the lab NIC. Key-only SSH. → [phase-1](docs/notes/phase-1.md)
@@ -155,8 +157,6 @@ Full commands are in the phase notes. In order:
 3. **Agent** on Ubuntu: install `wazuh-agent=4.14.11-1` with `WAZUH_MANAGER=192.168.56.1`, then apply [`configs/wazuh/agent-ossec-additions.xml`](configs/wazuh/agent-ossec-additions.xml). → [phase-2](docs/notes/phase-2.md), [phase-3](docs/notes/phase-3.md)
 4. **Suricata** on Ubuntu: `apt install suricata`, apply [`configs/suricata/suricata-changes.md`](configs/suricata/suricata-changes.md), run `suricata-update`. → [phase-3](docs/notes/phase-3.md)
 5. **Custom rules**: copy `rules/local_rules.xml` to `/var/ossec/etc/rules/` in the manager container, check with `wazuh-analysisd -t`, then restart the manager. → [phase-5](docs/notes/phase-5.md)
-
-Needs about 80 GB of disk and 16 GB RAM. Not every component can run at full size at the same time on 16 GB.
 
 ## Limitations
 
