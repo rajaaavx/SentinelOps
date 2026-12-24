@@ -14,6 +14,15 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 [Highlights](#highlights) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
 
+## Where to start
+
+| If you want to see | Open |
+|---|---|
+| how I investigate and write | [incident report](docs/incident-report.md) |
+| how I build and test detections | [phase 5 notes](docs/notes/phase-5.md) and [`local_rules.xml`](rules/local_rules.xml) |
+| raw commands, logs and alerts | [test results](evidence/test-results.md) |
+| what went wrong and how I fixed it | [troubleshooting index](docs/troubleshooting.md) |
+
 ## Highlights
 
 - Wazuh 4.14.11 single-node in Docker, **hardened**: ports bound to loopback or the lab network only, all default passwords replaced, secrets kept out of git.
