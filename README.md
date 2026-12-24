@@ -12,7 +12,7 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 ## Contents
 
-[Highlights](#highlights) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
+[Where to start](#where-to-start) · [Highlights](#highlights) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Layout](#repository-layout) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Lessons](#what-i-learned) · [License](#license) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
 
 ## Where to start
 
@@ -180,3 +180,7 @@ Next steps are tracked in the [roadmap](docs/roadmap.md).
 - **Test both ways.** A rule is only useful if it fires on the attack and stays quiet on normal activity.
 - **Write down what you cannot prove.** The incident report separates facts from interpretation and assumption.
 - Practical skills: Docker Compose, VirtualBox networking, Linux service config, Wazuh rule syntax and correlation, Suricata, OpenSearch queries, and incident writing.
+
+## License
+
+[MIT](LICENSE)
