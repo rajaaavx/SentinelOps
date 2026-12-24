@@ -67,7 +67,7 @@ Details and design choices: [topology](docs/architecture/topology.md). How an ev
 | P1 | `nmap -sS -sV` top 1000 ports | T1046 | Partly | 4× Suricata "ET SCAN Nmap User-Agent" (level 3). The SYN scan itself was invisible. |
 | P2 | SSH attempts, 4 fake users + 1 real | T1110 | Partly | 4× rule 5710 "non-existent user". Attempts on the real user were silent. Key-only SSH refused the password tool outright. |
 | P3 | `nikto` web scan, 8,227 requests | T1595.002 | Yes, weakly | 30 Suricata alerts, **all level 3**, including command-injection signatures |
-| P4 | PHP webshell dropped and requested | T1505.003 | Drop yes, use no | FIM 554/550. The `?cmd=id` request raised nothing (nginx logs not collected). |
+| P4 | PHP webshell planted from an admin session (simulated upload), then requested from Kali | T1505.003 | Drop yes, use no | FIM 554/550. The `?cmd=id` request raised nothing (nginx logs not collected). |
 
 Full commands, raw logs and screenshots: [evidence/test-results.md](evidence/test-results.md).
 
