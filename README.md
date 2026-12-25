@@ -122,7 +122,9 @@ Dashboard screenshots: [P1](docs/screenshots/phase4-p1-nmap-alerts.jpg) · [P2](
 
 ## Custom detection rules (Phase 5)
 
-[`rules/local_rules.xml`](rules/local_rules.xml)
+### The rules
+
+Source: [`rules/local_rules.xml`](rules/local_rules.xml)
 
 | ID | Level | Fires when | Gap closed |
 |---|---|---|---|
@@ -131,7 +133,9 @@ Dashboard screenshots: [P1](docs/screenshots/phase4-p1-nmap-alerts.jpg) · [P2](
 | 100110 | 10 | SSH login succeeds from an IP that tried a non-existent user in the last 5 min | login after username guessing |
 | 100120 | 10 | Suricata alert with signature severity 1 | every IDS alert stuck at level 3 |
 
-Plus a log source fix: nginx access/error logs added to the agent. The web scan was then repeated:
+### Same scan, before and after
+
+The other fix was a missing log source: the nginx access and error logs were added to the agent. The web scan was then repeated:
 
 | Web scan with `nikto` | Before | After |
 |---|---|---|
@@ -142,6 +146,10 @@ Plus a log source fix: nginx access/error logs added to the agent. The web scan 
 | Suricata high severity (100120, level 10) | 0 | 3 |
 
 Rules 31151 and 31168 are built into Wazuh. They only needed the nginx logs.
+
+### Tests
+
+A positive test must raise the alert. A negative test must not.
 
 | Test | Type | Result |
 |---|---|---|
