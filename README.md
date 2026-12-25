@@ -14,7 +14,7 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 ## Contents
 
-[How it works](#how-the-project-works) · [Where to start](#where-to-start) · [Results](#results-at-a-glance) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Example](#example-from-missed-attack-to-working-rule) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Layout](#repository-layout) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Lessons](#what-i-learned) · [License](#license) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
+[How it works](#how-the-project-works) · [Where to start](#where-to-start) · [Results](#results-at-a-glance) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Example](#example-from-missed-attack-to-working-rule) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Layout](#repository-layout) · [More docs](#more-documentation) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Lessons](#what-i-learned) · [License](#license) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
 
 ## How the project works
 
@@ -190,7 +190,16 @@ False positives and false negatives of each rule are documented in [phase-5 note
 
 Every push runs automated [repo checks](scripts/README.md): broken links, rule file validity and secret patterns.
 
-Also useful: [ATT&CK coverage](docs/attack-coverage.md) before and after tuning, a [glossary](docs/glossary.md) of the terms used, the [troubleshooting index](docs/troubleshooting.md) for every problem hit during the build, and [teardown notes](docs/notes/teardown.md) for removing the lab and reclaiming disk space.
+## More documentation
+
+| Document | What is in it |
+|---|---|
+| [Build notes](docs/notes/README.md) | every phase step by step, with commands |
+| [ATT&CK coverage](docs/attack-coverage.md) | how well each technique is detected, before and after tuning |
+| [Troubleshooting](docs/troubleshooting.md) | problems hit during the build, causes and fixes |
+| [Glossary](docs/glossary.md) | SIEM, IDS, FIM and other terms in one line each |
+| [Roadmap](docs/roadmap.md) | what I would do next |
+| [Teardown](docs/notes/teardown.md) | removing the lab and reclaiming disk space |
 
 ## Setup in short
 
