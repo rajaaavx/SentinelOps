@@ -14,7 +14,17 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 ## Contents
 
-[Where to start](#where-to-start) · [Highlights](#highlights) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Layout](#repository-layout) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Lessons](#what-i-learned) · [License](#license) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
+[How it works](#how-the-project-works) · [Where to start](#where-to-start) · [Highlights](#highlights) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Layout](#repository-layout) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Lessons](#what-i-learned) · [License](#license) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
+
+## How the project works
+
+Installing a SIEM is the easy part. The question I wanted to answer is: **would it notice a real attack?** So the project follows a loop:
+
+```mermaid
+flowchart LR
+    a["1 · Attack<br/>from Kali"] --> b["2 · Compare<br/>logs vs alerts"] --> c["3 · Find the gap<br/>what was missed, and why"] --> d["4 · Fix<br/>log source or rule"] --> e["5 · Test<br/>must fire, must stay quiet"]
+    e -. "next gap" .-> a
+```
 
 ## Where to start
 
