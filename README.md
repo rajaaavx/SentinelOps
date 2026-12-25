@@ -14,7 +14,7 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 ## Contents
 
-[How it works](#how-the-project-works) · [Where to start](#where-to-start) · [Highlights](#highlights) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Layout](#repository-layout) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Lessons](#what-i-learned) · [License](#license) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
+[How it works](#how-the-project-works) · [Where to start](#where-to-start) · [Results](#results-at-a-glance) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Layout](#repository-layout) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Lessons](#what-i-learned) · [License](#license) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
 
 ## How the project works
 
@@ -35,12 +35,16 @@ flowchart LR
 | raw commands, logs and alerts | [test results](evidence/test-results.md) |
 | what went wrong and how I fixed it | [troubleshooting index](docs/troubleshooting.md) |
 
-## Highlights
+## Results at a glance
 
-- Wazuh 4.14.11 single-node in Docker, **hardened**: ports bound to loopback or the lab network only, all default passwords replaced, secrets kept out of git.
-- **4 attack scenarios** tested (port scan, SSH login attempts, web vulnerability scan, webshell). Results are recorded honestly, including what was **not** detected.
-- **5 detection gaps** found, **3 closed** with a log source change and **4 custom Wazuh rules**. Still open: plain SYN scans and failed logins on a valid user. Every rule passed live tests, with negative cases; the SSH and Suricata rules were also dry-run in `wazuh-logtest`.
-- A full **incident report** with timeline, MITRE ATT&CK mapping and a clear split between observation, interpretation and assumption.
+| | |
+|---|---|
+| Attack scenarios run | **4**: port scan, SSH login attempts, web vulnerability scan, webshell |
+| Detection gaps | **5 found, 3 closed**. Still open: plain SYN scans, failed logins on a valid user |
+| Custom Wazuh rules | **4**, each tested live, plus `wazuh-logtest` for the SSH and Suricata rules |
+| Same web scan, highest alert level | **3 before** tuning, **15 after** |
+| Incident report | **1**, with timeline, MITRE ATT&CK mapping, and facts kept apart from assumptions |
+| Hardening | ports bound to loopback or the lab network, default passwords replaced, no secrets in git |
 
 ## Architecture
 
