@@ -2,7 +2,9 @@
 
 [![checks](https://github.com/rajaaavx/SentinelOps/actions/workflows/checks.yml/badge.svg)](https://github.com/rajaaavx/SentinelOps/actions/workflows/checks.yml)
 
-A small Security Operations Center built on one laptop: **Wazuh SIEM**, **Suricata IDS** and file integrity monitoring watch an Ubuntu web server, while a Kali VM attacks it. Every attack was run, checked in the SIEM, and written up with its gaps. Three of the five gaps were then closed with a log source fix and custom detection rules.
+**A small Security Operations Center on one laptop. I attack my own server, check what the monitoring sees, and fix what it misses.**
+
+An Ubuntu web server is watched by **Wazuh** (SIEM: collects logs and raises alerts), **Suricata** (IDS: inspects network traffic) and file integrity monitoring. A Kali Linux VM plays the attacker. I ran four attack scenarios, compared each one with the alerts it produced, and wrote my own detection rules for some of the gaps.
 
 All numbers, alerts and screenshots in this repository come from this lab. Nothing is invented.
 
