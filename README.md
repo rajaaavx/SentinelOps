@@ -14,7 +14,7 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 ## Contents
 
-[How it works](#how-the-project-works) · [Where to start](#where-to-start) · [Results](#results-at-a-glance) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Layout](#repository-layout) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Lessons](#what-i-learned) · [License](#license) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
+[How it works](#how-the-project-works) · [Where to start](#where-to-start) · [Results](#results-at-a-glance) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Example](#example-from-missed-attack-to-working-rule) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Layout](#repository-layout) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Lessons](#what-i-learned) · [License](#license) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
 
 ## How the project works
 
@@ -99,6 +99,26 @@ All attacks ran only between my own VMs on an isolated network, at small scale. 
 | P4 | PHP webshell planted from an admin session (simulated upload), then requested from Kali | T1505.003 | Drop yes, use no | FIM 554/550. The `?cmd=id` request raised nothing (nginx logs not collected). |
 
 Dashboard screenshots: [P1](docs/screenshots/phase4-p1-nmap-alerts.jpg) · [P2](docs/screenshots/phase4-p2-ssh-alerts.jpg) · [P3](docs/screenshots/phase4-p3-nikto-alerts.jpg) · [P4](docs/screenshots/phase4-p4-fim-alerts.jpg). Full commands and raw logs: [evidence/test-results.md](evidence/test-results.md).
+
+## Example: from missed attack to working rule
+
+**What happened.** I placed a test webshell, `shell.php`, in the web root. Wazuh reported it as "File added to the system", **level 5**, the same as any harmless new file. In a busy queue nobody would open it.
+
+**Why it matters.** This server hosts static files only, so a new `.php` file has no good reason to exist.
+
+**The fix.** A child rule that looks closer whenever Wazuh's built-in rule 554 (file added) fires:
+
+```xml
+<rule id="100100" level="12">
+  <if_sid>554</if_sid>
+  <field name="file" type="pcre2">^/var/www/.+\.php$</field>
+  <description>New PHP file in web root: possible webshell</description>
+</rule>
+```
+
+**The proof.** A new `.php` file now raises **level 12**. A new `.txt` file in the same folder still raises only the normal level 5 alert.
+
+(Shortened. The full rule also carries its ATT&CK ID and groups.)
 
 ## Custom detection rules (Phase 5)
 
