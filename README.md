@@ -22,11 +22,11 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 Installing a SIEM is the easy part. The question I wanted to answer is: **would it notice a real attack?** So the project follows a loop:
 
-```mermaid
-flowchart LR
-    a["1 · Attack<br/>from Kali"] --> b["2 · Compare<br/>logs vs alerts"] --> c["3 · Find the gap<br/>what was missed, and why"] --> d["4 · Fix<br/>log source or rule"] --> e["5 · Test<br/>must fire, must stay quiet"]
-    e -. "next gap" .-> a
-```
+1. **Attack** the server from Kali.
+2. **Compare** the raw logs with the alerts Wazuh raised.
+3. **Find the gap:** what was missed, and why.
+4. **Fix** it with a missing log source or a new rule.
+5. **Test** that the rule fires on the attack and stays quiet on normal activity. Then the next gap.
 
 ## Where to start
 
@@ -39,7 +39,7 @@ flowchart LR
 
 ## Results at a glance
 
-| | |
+| Area | Result |
 |---|---|
 | Attack scenarios run | **4**: port scan, SSH login attempts, web vulnerability scan, webshell |
 | Detection gaps | **5 found, 3 closed**. Still open: plain SYN scans, failed logins on a valid user |
@@ -51,7 +51,7 @@ flowchart LR
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph host["Windows 11 host · 192.168.56.1"]
         wazuh["Wazuh 4.14.11 (Docker)<br/>manager · indexer · dashboard"]
     end
