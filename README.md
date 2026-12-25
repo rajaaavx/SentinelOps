@@ -14,7 +14,9 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 ## Contents
 
-[How it works](#how-the-project-works) · [Where to start](#where-to-start) · [Results](#results-at-a-glance) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase) · [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Example](#example-from-missed-attack-to-working-rule) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report) · [Layout](#repository-layout) · [More docs](#more-documentation) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Lessons](#what-i-learned) · [License](#license) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
+**Overview:** [How it works](#how-the-project-works) · [Where to start](#where-to-start) · [Results](#results-at-a-glance) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase)
+<br>**Security work:** [Attack results](#attack-simulation-results-phase-4-before-tuning) · [Example](#example-from-missed-attack-to-working-rule) · [Custom rules](#custom-detection-rules-phase-5) · [Incident report](#incident-report)
+<br>**Reference:** [Layout](#repository-layout) · [More docs](#more-documentation) · [Setup](#setup-in-short) · [Limitations](#limitations) · [Lessons](#what-i-learned) · [Changelog](CHANGELOG.md) · [License](#license)
 
 ## How the project works
 
@@ -242,7 +244,14 @@ Next steps are tracked in the [roadmap](docs/roadmap.md).
 - **Prevention and detection work together.** Key-only SSH stopped the password attack before a single guess, but it also made the attempt quieter in the logs.
 - **Test both ways.** A rule is only useful if it fires on the attack and stays quiet on normal activity.
 - **Write down what you cannot prove.** The incident report separates facts from interpretation and assumption.
-- Practical skills: Docker Compose, VirtualBox networking, Linux service config, Wazuh rule syntax and correlation, Suricata, OpenSearch queries, and incident writing.
+
+### Skills used
+
+| Area | In this project |
+|---|---|
+| Detection | Wazuh rule syntax and correlation, Suricata, file integrity monitoring, OpenSearch queries |
+| Analysis | alert triage, timeline building, MITRE ATT&CK mapping, incident writing |
+| Infrastructure | Docker Compose, VirtualBox networking, Linux service config, SSH hardening |
 
 ## License
 
