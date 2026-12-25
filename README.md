@@ -63,6 +63,9 @@ flowchart LR
 
 Details and design choices: [topology](docs/architecture/topology.md). How an event becomes an alert: [data flow](docs/architecture/data-flow.md).
 
+<details>
+<summary><b>Components and versions</b></summary>
+
 | Component | Version | Role |
 |---|---|---|
 | VirtualBox | 7.2.22 | runs the two VMs |
@@ -72,6 +75,8 @@ Details and design choices: [topology](docs/architecture/topology.md). How an ev
 | Wazuh agent | 4.14.11 | ships logs, FIM and Suricata events |
 | Suricata | 7.0.3, ET Open (53,677 rules) | network IDS on the lab interface |
 | Kali Linux | 2026.3 | attacker (nmap, hydra, nikto) |
+
+</details>
 
 ## What was built, phase by phase
 
@@ -168,6 +173,9 @@ False positives and false negatives of each rule are documented in [phase-5 note
 
 ## Repository layout
 
+<details>
+<summary><b>Show folder tree</b></summary>
+
 ```text
 ├── docs/
 │   ├── architecture/                topology and data flow
@@ -187,6 +195,8 @@ False positives and false negatives of each rule are documented in [phase-5 note
 ├── SECURITY.md
 └── LICENSE                          MIT
 ```
+
+</details>
 
 Every push runs automated [repo checks](scripts/README.md): broken links, rule file validity and secret patterns.
 
