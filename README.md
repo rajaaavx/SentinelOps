@@ -173,7 +173,12 @@ False positives and false negatives of each rule are documented in [phase-5 note
 
 ## Incident report
 
-[docs/incident-report.md](docs/incident-report.md): the whole attack session from `192.168.56.20`, with a minute-by-minute timeline, evidence sources, ATT&CK mapping limited to what the evidence supports, detection review and recommendations.
+[Read the full report](docs/incident-report.md). It covers the whole attack session as if it were a real case:
+
+- **Source and target:** `192.168.56.20` against `ubuntu-target`, 14:53:50 to 14:59:22 UTC
+- **Severity:** Medium. Active attack attempts, no confirmed compromise
+- **Outcome:** no SSH login from the attacker succeeded, and the webshell could not run because PHP is not installed
+- **Also inside:** timeline, evidence sources, ATT&CK mapping, detection review and recommendations
 
 ## Repository layout
 
