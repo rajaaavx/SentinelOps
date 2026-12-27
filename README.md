@@ -255,9 +255,9 @@ What this lab does not do yet. Planned fixes are in the [roadmap](docs/roadmap.m
 
 ## What I learned
 
-- **A SIEM only sees what it is fed.** The biggest gap was not a missing rule but a log file nobody added (nginx).
-- **Detected is not the same as noticed.** A command-injection attempt at level 3 sits in the same pile as protocol noise.
-- **Prevention and detection work together.** Key-only SSH stopped the password attack before a single guess, but it also made the attempt quieter in the logs.
+- **A SIEM only sees what it is fed.** The biggest gap was not a missing rule but a log file I had not added (nginx).
+- **Detected is not the same as noticed.** At level 3, a command-injection attempt looked just like protocol noise.
+- **Prevention and detection work together.** Key-only SSH stopped the password attack before a single guess, but attempts on the real account then raised no alert at all.
 - **Test both ways.** A rule is only useful if it fires on the attack and stays quiet on normal activity.
 - **Write down what you cannot prove.** The incident report separates facts from interpretation and assumption.
 
