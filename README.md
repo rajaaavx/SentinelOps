@@ -160,6 +160,9 @@ Rules 31151 and 31168 are built into Wazuh. They only needed the nginx logs.
 
 A positive test must raise the alert. A negative test must not.
 
+<details>
+<summary><b>Show test results</b></summary>
+
 | Test | Type | Result |
 |---|---|---|
 | `.txt` file in web root | negative | only 554, no 100100 ✅ |
@@ -168,6 +171,8 @@ A positive test must raise the alert. A negative test must not.
 | fake user, then login from same IP | positive | 100110 ✅ |
 | Suricata severity 3 alerts | negative | stay at level 3 ✅ |
 | Suricata severity 1 alerts | positive | 100120 ×3 ✅ |
+
+</details>
 
 False positives and false negatives of each rule are documented in [phase-5 notes](docs/notes/phase-5.md#6-false-positives-and-false-negatives).
 
