@@ -229,6 +229,9 @@ Every push runs automated [repo checks](scripts/README.md): broken links, rule f
 
 **Before you start:** 16 GB RAM, about 80 GB free disk, CPU virtualization enabled, VirtualBox and Docker Desktop installed. RAM is tight with everything running at once.
 
+<details>
+<summary><b>Show setup steps</b></summary>
+
 Full commands are in the phase notes. In order:
 
 1. **VMs** (VirtualBox): Ubuntu Server 24.04 (2 vCPU, 2 GB) and Kali (2 vCPU, 2 GB), each with NIC 1 = NAT and NIC 2 = Host-Only `192.168.56.0/24`. Static IPs `.10` and `.20` without a gateway on the lab NIC. Key-only SSH. → [phase-1](docs/notes/phase-1.md)
@@ -238,6 +241,8 @@ Full commands are in the phase notes. In order:
 5. **Custom rules**: copy `rules/local_rules.xml` to `/var/ossec/etc/rules/` in the manager container, check with `wazuh-analysisd -t`, then restart the manager. → [phase-5](docs/notes/phase-5.md)
 
 **Check that it works:** the agent shows as `Active` in the dashboard, and creating a `.php` file in `/var/www/html` on the target raises alert 100100 within seconds. Delete the file afterwards.
+
+</details>
 
 ## Limitations
 
