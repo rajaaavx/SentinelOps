@@ -102,10 +102,10 @@ All attacks ran only between my own VMs on an isolated network, at small scale. 
 
 | # | Scenario | ATT&CK | Detected? | What Wazuh showed |
 |---|---|---|---|---|
-| P1 | `nmap -sS -sV` top 1000 ports | T1046 | Partly | 4× Suricata "ET SCAN Nmap User-Agent" (level 3). The SYN scan itself was invisible. |
-| P2 | SSH attempts, 4 fake users + 1 real | T1110 | Partly | 4× rule 5710 "non-existent user". Attempts on the real user were silent. Key-only SSH refused the password tool outright. |
-| P3 | `nikto` web scan, 8,227 requests | T1595.002 | Yes, weakly | 30 Suricata alerts, **all level 3**, including command-injection signatures |
-| P4 | PHP webshell planted from an admin session (simulated upload), then requested from Kali | T1505.003 | Drop yes, use no | FIM 554/550. The `?cmd=id` request raised nothing (nginx logs not collected). |
+| P1 | **Port scan:** `nmap -sS -sV`, top 1000 ports | T1046 | Partly | 4× Suricata "ET SCAN Nmap User-Agent" (level 3). The SYN scan itself was invisible. |
+| P2 | **SSH login attempts:** 4 fake users + 1 real | T1110 | Partly | 4× rule 5710 "non-existent user". Attempts on the real user were silent. Key-only SSH refused the password tool outright. |
+| P3 | **Web vulnerability scan:** `nikto`, 8,227 requests | T1595.002 | Yes, weakly | 30 Suricata alerts, **all level 3**, including command-injection signatures |
+| P4 | **Webshell:** PHP file planted from an admin session (simulated upload), then requested from Kali | T1505.003 | Drop yes, use no | FIM 554/550. The `?cmd=id` request raised nothing (nginx logs not collected). |
 
 Dashboard screenshots: [P1](docs/screenshots/phase4-p1-nmap-alerts.jpg) · [P2](docs/screenshots/phase4-p2-ssh-alerts.jpg) · [P3](docs/screenshots/phase4-p3-nikto-alerts.jpg) · [P4](docs/screenshots/phase4-p4-fim-alerts.jpg). Full commands and raw logs: [evidence/test-results.md](evidence/test-results.md).
 
