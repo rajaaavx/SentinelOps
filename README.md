@@ -220,9 +220,7 @@ Every push runs automated [repo checks](scripts/README.md): broken links, rule f
 |---|---|
 | [Build notes](docs/notes/README.md) | every phase step by step, with commands |
 | [ATT&CK coverage](docs/attack-coverage.md) | how well each technique is detected, before and after tuning |
-| [Troubleshooting](docs/troubleshooting.md) | problems hit during the build, causes and fixes |
 | [Glossary](docs/glossary.md) | SIEM, IDS, FIM and other terms in one line each |
-| [Roadmap](docs/roadmap.md) | what I would do next |
 | [Teardown](docs/notes/teardown.md) | removing the lab and reclaiming disk space |
 
 ## Setup in short
@@ -246,13 +244,14 @@ Full commands are in the phase notes. In order:
 
 ## Limitations
 
+What this lab does not do yet. Planned fixes are in the [roadmap](docs/roadmap.md).
+
 - **Active Response (automatic blocking) was not implemented.** The planned design is in [phase-6 notes](docs/notes/phase-6.md), untested.
 - A plain SYN port scan is still not detected.
 - Rule 100110 misses attackers who already know a valid username. Rule 100100 misses webshells with other extensions (`.phtml`, `.php5`).
 - One attacker, one target, short test windows. Real networks are noisier, so thresholds and levels would need tuning.
 - Single-node Wazuh on a laptop: no high availability, and data is lost when the lab is deleted.
 
-Next steps are tracked in the [roadmap](docs/roadmap.md).
 
 ## What I learned
 
