@@ -12,6 +12,8 @@ All numbers, alerts and screenshots in this repository come from this lab. Nothi
 
 ![Custom rules firing in Wazuh](docs/screenshots/phase5-custom-rules-alerts.jpg)
 
+*All four custom rules firing in the Wazuh dashboard during the live tests: 6 alerts, levels 10 to 12.*
+
 ## Contents
 
 **Overview:** [How it works](#how-the-project-works) · [Where to start](#where-to-start) · [Results](#results-at-a-glance) · [Architecture](#architecture) · [Phases](#what-was-built-phase-by-phase)
